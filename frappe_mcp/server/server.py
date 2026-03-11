@@ -27,6 +27,34 @@ from frappe_mcp.server.tools.frappe_tools import (
     frappe_get_doc_history,
     frappe_bulk_update,
 )
+from frappe_mcp.server.tools.patches_tools import (
+    frappe_list_patches,
+    frappe_run_patch,
+    frappe_list_pending_patches,
+    frappe_mark_patch_applied,
+    frappe_get_site_status,
+    frappe_rebuild_fts_indexes,
+    frappe_clear_cache,
+    frappe_restart_background_workers,
+)
+from frappe_mcp.server.tools.fixtures_tools import (
+    frappe_list_fixtures,
+    frappe_export_fixtures,
+    frappe_import_fixtures,
+    frappe_add_fixture,
+    frappe_remove_fixture,
+    frappe_sync_custom_field,
+    frappe_list_custom_fields,
+    frappe_add_custom_field,
+    frappe_remove_custom_field,
+    frappe_list_custom_scripts,
+    frappe_add_custom_script,
+    frappe_remove_custom_script,
+    frappe_list_print_formats,
+    frappe_create_print_format,
+    frappe_list_workflows,
+    frappe_add_workflow_state,
+)
 
 __all__ = ['MCP']
 
@@ -138,6 +166,104 @@ class MCP:
             (frappe_bulk_update, {
                 "name": "frappe_bulk_update",
                 "description": "Bulk update multiple documents at once."
+            }),
+            # Patches Tools
+            (frappe_list_patches, {
+                "name": "frappe_list_patches",
+                "description": "List all available patches from apps."
+            }),
+            (frappe_run_patch, {
+                "name": "frappe_run_patch",
+                "description": "Execute a specific patch by module path."
+            }),
+            (frappe_list_pending_patches, {
+                "name": "frappe_list_pending_patches",
+                "description": "List patches that haven't been applied yet."
+            }),
+            (frappe_mark_patch_applied, {
+                "name": "frappe_mark_patch_applied",
+                "description": "Manually mark a patch as applied."
+            }),
+            (frappe_get_site_status, {
+                "name": "frappe_get_site_status",
+                "description": "Get overall site status including pending patches."
+            }),
+            (frappe_rebuild_fts_indexes, {
+                "name": "frappe_rebuild_fts_indexes",
+                "description": "Rebuild Full-Text Search indexes."
+            }),
+            (frappe_clear_cache, {
+                "name": "frappe_clear_cache",
+                "description": "Clear Frappe cache."
+            }),
+            (frappe_restart_background_workers, {
+                "name": "frappe_restart_background_workers",
+                "description": "Restart background workers."
+            }),
+            # Fixtures Tools
+            (frappe_list_fixtures, {
+                "name": "frappe_list_fixtures",
+                "description": "List all fixtures defined in the system."
+            }),
+            (frappe_export_fixtures, {
+                "name": "frappe_export_fixtures",
+                "description": "Export fixtures to JSON file."
+            }),
+            (frappe_import_fixtures, {
+                "name": "frappe_import_fixtures",
+                "description": "Import fixtures from a JSON file."
+            }),
+            (frappe_add_fixture, {
+                "name": "frappe_add_fixture",
+                "description": "Add a new fixture (Property Setter)."
+            }),
+            (frappe_remove_fixture, {
+                "name": "frappe_remove_fixture",
+                "description": "Remove a fixture by name."
+            }),
+            (frappe_sync_custom_field, {
+                "name": "frappe_sync_custom_field",
+                "description": "Sync custom fields to database."
+            }),
+            (frappe_list_custom_fields, {
+                "name": "frappe_list_custom_fields",
+                "description": "List all custom fields."
+            }),
+            (frappe_add_custom_field, {
+                "name": "frappe_add_custom_field",
+                "description": "Add a custom field to a DocType."
+            }),
+            (frappe_remove_custom_field, {
+                "name": "frappe_remove_custom_field",
+                "description": "Remove a custom field."
+            }),
+            (frappe_list_custom_scripts, {
+                "name": "frappe_list_custom_scripts",
+                "description": "List all custom client scripts."
+            }),
+            (frappe_add_custom_script, {
+                "name": "frappe_add_custom_script",
+                "description": "Add a custom client script."
+            }),
+            (frappe_remove_custom_script, {
+                "name": "frappe_remove_custom_script",
+                "description": "Remove a custom client script."
+            }),
+            (frappe_list_print_formats, {
+                "name": "frappe_list_print_formats",
+                "description": "List all print formats."
+            }),
+            (frappe_create_print_format, {
+                "name": "frappe_create_print_format",
+                "description": "Create a new print format."
+            }),
+            (frappe_list_workflows, {
+                "name": "frappe_list_workflows",
+                "description": "List all workflows."
+            }),
+            (frappe_add_workflow_state, {
+                "name": "frappe_add_workflow_state",
+                "description": "Add a state to an existing workflow."
             }),
         ]
 
