@@ -8,6 +8,23 @@ from jsonschema import validate
 
 from frappe_mcp.server.tools.handlers import handle_call_tool, handle_list_tools
 from frappe_mcp.server.tools.tool_schema import get_descriptions, get_input_schema
+from frappe_mcp.server.tools.frappe_tools import (
+    frappe_get_doc,
+    frappe_list_docs,
+    frappe_create_doc,
+    frappe_update_doc,
+    frappe_delete_doc,
+    frappe_submit_doc,
+    frappe_cancel_doc,
+    frappe_workflow_action,
+    frappe_run_report,
+    frappe_export_report,
+    frappe_search,
+    frappe_search_many,
+    frappe_add_child_doc,
+    frappe_get_doc_history,
+    frappe_bulk_update,
+)
 
 __all__ = [
     "Tool",
@@ -17,6 +34,21 @@ __all__ = [
     "handle_call_tool",
     "handle_list_tools",
     "run_tool",
+    "frappe_get_doc",
+    "frappe_list_docs",
+    "frappe_create_doc",
+    "frappe_update_doc",
+    "frappe_delete_doc",
+    "frappe_submit_doc",
+    "frappe_cancel_doc",
+    "frappe_workflow_action",
+    "frappe_run_report",
+    "frappe_export_report",
+    "frappe_search",
+    "frappe_search_many",
+    "frappe_add_child_doc",
+    "frappe_get_doc_history",
+    "frappe_bulk_update",
 ]
 
 

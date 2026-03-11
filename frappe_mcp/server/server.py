@@ -10,6 +10,23 @@ from werkzeug.wrappers import Request, Response
 import frappe_mcp.server.handlers as handlers
 import frappe_mcp.server.tools as tools
 from frappe_mcp.server import types
+from frappe_mcp.server.tools.frappe_tools import (
+    frappe_get_doc,
+    frappe_list_docs,
+    frappe_create_doc,
+    frappe_update_doc,
+    frappe_delete_doc,
+    frappe_submit_doc,
+    frappe_cancel_doc,
+    frappe_workflow_action,
+    frappe_run_report,
+    frappe_export_report,
+    frappe_search,
+    frappe_search_many,
+    frappe_add_child_doc,
+    frappe_get_doc_history,
+    frappe_bulk_update,
+)
 
 __all__ = ['MCP']
 
@@ -57,6 +74,82 @@ class MCP:
         self._tool_registry = OrderedDict()
         self._name = name
         self._mcp_entry_fn = None
+        self._register_frappe_builtin_tools()
+
+    def _register_frappe_builtin_tools(self):
+        """Register built-in Frappe tools."""
+        builtin_tools = [
+            (frappe_get_doc, {
+                "name": "frappe_get_doc",
+                "description": "Get a single document by its name from a DocType."
+            }),
+            (frappe_list_docs, {
+                "name": "frappe_list_docs",
+                "description": "List documents of a DocType with optional filters."
+            }),
+            (frappe_create_doc, {
+                "name": "frappe_create_doc",
+                "description": "Create a new document in a DocType."
+            }),
+            (frappe_update_doc, {
+                "name": "frappe_update_doc",
+                "description": "Update an existing document."
+            }),
+            (frappe_delete_doc, {
+                "name": "frappe_delete_doc",
+                "description": "Delete a document."
+            }),
+            (frappe_submit_doc, {
+                "name": "frappe_submit_doc",
+                "description": "Submit a submittable document."
+            }),
+            (frappe_cancel_doc, {
+                "name": "frappe_cancel_doc",
+                "description": "Cancel a submitted document."
+            }),
+            (frappe_workflow_action, {
+                "name": "frappe_workflow_action",
+                "description": "Apply a workflow action to a document."
+            }),
+            (frappe_run_report, {
+                "name": "frappe_run_report",
+                "description": "Run a Frappe report and return results."
+            }),
+            (frappe_export_report, {
+                "name": "frappe_export_report",
+                "description": "Export a Frappe report to CSV/Excel/PDF."
+            }),
+            (frappe_search, {
+                "name": "frappe_search",
+                "description": "Search across DocTypes using Frappe's search."
+            }),
+            (frappe_search_many, {
+                "name": "frappe_search_many",
+                "description": "Search across multiple DocTypes at once."
+            }),
+            (frappe_add_child_doc, {
+                "name": "frappe_add_child_doc",
+                "description": "Add a child document to a parent document."
+            }),
+            (frappe_get_doc_history, {
+                "name": "frappe_get_doc_history",
+                "description": "Get version history of a document."
+            }),
+            (frappe_bulk_update, {
+                "name": "frappe_bulk_update",
+                "description": "Bulk update multiple documents at once."
+            }),
+        ]
+
+        for fn, config in builtin_tools:
+            tool = tools.get_tool(
+                fn,
+                tools.ToolOptions(
+                    name=config["name"],
+                    description=config["description"],
+                ),
+            )
+            self._tool_registry[tool["name"]] = tool
 
     def register(
         self,

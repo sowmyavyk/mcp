@@ -19,8 +19,6 @@ def handle_call_tool(params, tool_registry: OrderedDict[str, tools.Tool]):
     arguments = call_params.arguments or {}
 
     if tool_name not in tool_registry:
-        # TODO: Figure out how to return a proper JSON-RPC error
-        # For now, return a result with an error indication.
         error_content = types.TextContent(text=f"Tool '{tool_name}' not found.")
         result = types.CallToolResult(content=[error_content], isError=True)
         return result.model_dump(exclude_none=True, by_alias=True)
@@ -35,18 +33,19 @@ def handle_call_tool(params, tool_registry: OrderedDict[str, tools.Tool]):
         result = types.CallToolResult(content=[error_content], isError=True)
         return result.model_dump(exclude_none=True, by_alias=True)
 
-    try:
-        return _get_result(fn, arguments)
-    except Exception as e:
-        error_content = types.TextContent(text=f"Error calling tool '{tool_name}': {e}")
-        result = types.CallToolResult(content=[error_content], isError=True)
-        return result.model_dump(exclude_none=True, by_alias=True)
+    return _get_result(fn, arguments)
 
 
 def _get_result(fn, arguments):
     # TODO: check if tool_result is list of content blocks, if so, return it as is
 
-    tool_result = fn(**arguments)
+    try:
+        tool_result = fn(**arguments)
+    except Exception as e:
+        error_content = types.TextContent(text=f"Error: {str(e)}")
+        result = types.CallToolResult(content=[error_content], isError=True)
+        return result.model_dump(exclude_none=True, by_alias=True)
+    
     content = types.TextContent(text='')
     if isinstance(tool_result, str):
         content.text = tool_result
