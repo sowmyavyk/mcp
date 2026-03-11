@@ -7,15 +7,11 @@ def handle_initialize(params, name: str):
     """
     return {
         'protocolVersion': '2025-03-26',
-        # "protocolVersion": "2024-11-05",
         'serverInfo': {'name': name, 'version': '0.1.0'},
         'capabilities': {
             'tools': {'listChanged': False},
-            # Not yet implemented
-            # "completions": {},
-            # "prompts": {"listChanged": False},
-            # "resources": {"subscribe": True, "listChanged": False},
-            # "logging": {},
+            'resources': {'subscribe': True, 'listChanged': False},
+            'prompts': {'listChanged': False},
         },
     }
 

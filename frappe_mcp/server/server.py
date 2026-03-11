@@ -11,6 +11,114 @@ import frappe_mcp.server.handlers as handlers
 import frappe_mcp.server.tools as tools
 from frappe_mcp.server import types
 
+# Document tools
+from frappe_mcp.server.tools.frappe_tools import (
+    frappe_get_doc,
+    frappe_list_docs,
+    frappe_create_doc,
+    frappe_update_doc,
+    frappe_delete_doc,
+    frappe_submit_doc,
+    frappe_cancel_doc,
+    frappe_workflow_action,
+    frappe_run_report,
+    frappe_export_report,
+    frappe_search,
+    frappe_search_many,
+    frappe_add_child_doc,
+    frappe_get_doc_history,
+    frappe_bulk_update,
+)
+
+# Patches tools
+from frappe_mcp.server.tools.patches_tools import (
+    frappe_list_patches,
+    frappe_run_patch,
+    frappe_list_pending_patches,
+    frappe_mark_patch_applied,
+    frappe_get_site_status,
+    frappe_rebuild_fts_indexes,
+    frappe_clear_cache,
+    frappe_restart_background_workers,
+)
+
+# Fixtures tools
+from frappe_mcp.server.tools.fixtures_tools import (
+    frappe_list_fixtures,
+    frappe_export_fixtures,
+    frappe_import_fixtures,
+    frappe_add_fixture,
+    frappe_remove_fixture,
+    frappe_sync_custom_field,
+    frappe_list_custom_fields,
+    frappe_add_custom_field,
+    frappe_remove_custom_field,
+    frappe_list_custom_scripts,
+    frappe_add_custom_script,
+    frappe_remove_custom_script,
+    frappe_list_print_formats,
+    frappe_create_print_format,
+    frappe_list_workflows,
+    frappe_add_workflow_state,
+)
+
+# Rename & Tree tools
+from frappe_mcp.server.tools.rename_tools import (
+    frappe_list_rename_rules,
+    frappe_add_rename_rule,
+    frappe_bulk_rename,
+    frappe_get_autoname_config,
+    frappe_set_autoname,
+    frappe_set_naming_series,
+    frappe_get_naming_series,
+    frappe_create_tree_node,
+    frappe_update_tree_node,
+    frappe_get_tree_structure,
+)
+
+# React UI generation tools
+from frappe_mcp.server.tools.react_tools import (
+    frappe_get_doctype_for_react,
+    frappe_generate_react_form,
+    frappe_generate_react_list_view,
+    frappe_generate_shadcn_crud,
+)
+
+# List/View customization tools
+from frappe_mcp.server.tools.view_tools import (
+    frappe_get_list_view_config,
+    frappe_set_list_view_config,
+    frappe_add_list_view_column,
+    frappe_remove_list_view_column,
+    frappe_set_list_view_filters,
+    frappe_add_standard_filter,
+    frappe_list_view_badges,
+    frappe_add_list_view_badge,
+    frappe_remove_list_view_badge,
+    frappe_get_dashboard_config,
+    frappe_add_dashboard_card,
+    frappe_set_default_list_view,
+    frappe_set_quick_search,
+    frappe_get_view_permissions,
+)
+
+# Metadata discovery tools
+from frappe_mcp.server.tools.metadata_tools import (
+    frappe_discover_all_doctypes,
+    frappe_discover_all_reports,
+    frappe_discover_workflows,
+    frappe_discover_roles,
+    frappe_discover_print_formats,
+    frappe_discover_web_pages,
+    frappe_discover_modules,
+    frappe_get_doctype_relationships,
+    frappe_get_field_dependencies,
+    frappe_suggest_list_columns,
+    frappe_discover_mcp_tools,
+    frappe_get_field_suggestions,
+    frappe_export_schema,
+)
+
 __all__ = ['MCP']
 
 
@@ -57,6 +165,142 @@ class MCP:
         self._tool_registry = OrderedDict()
         self._name = name
         self._mcp_entry_fn = None
+        self._register_frappe_builtin_tools()
+
+    def _register_frappe_builtin_tools(self):
+        """Register all built-in Frappe tools."""
+        
+        # Document CRUD tools
+        doc_tools = [
+            (frappe_get_doc, "frappe_get_doc", "Get a single document by its name"),
+            (frappe_list_docs, "frappe_list_docs", "List documents with optional filters"),
+            (frappe_create_doc, "frappe_create_doc", "Create a new document"),
+            (frappe_update_doc, "frappe_update_doc", "Update an existing document"),
+            (frappe_delete_doc, "frappe_delete_doc", "Delete a document"),
+            (frappe_submit_doc, "frappe_submit_doc", "Submit a document"),
+            (frappe_cancel_doc, "frappe_cancel_doc", "Cancel a submitted document"),
+            (frappe_workflow_action, "frappe_workflow_action", "Apply workflow action"),
+            (frappe_bulk_update, "frappe_bulk_update", "Bulk update documents"),
+        ]
+        
+        # Report tools
+        report_tools = [
+            (frappe_run_report, "frappe_run_report", "Run a Frappe report"),
+            (frappe_export_report, "frappe_export_report", "Export report to file"),
+        ]
+        
+        # Search tools
+        search_tools = [
+            (frappe_search, "frappe_search", "Search across DocTypes"),
+            (frappe_search_many, "frappe_search_many", "Search multiple DocTypes"),
+        ]
+        
+        # Child doc & history tools
+        extra_tools = [
+            (frappe_add_child_doc, "frappe_add_child_doc", "Add child document"),
+            (frappe_get_doc_history, "frappe_get_doc_history", "Get document history"),
+        ]
+        
+        # Patches & system tools
+        system_tools = [
+            (frappe_list_patches, "frappe_list_patches", "List all patches"),
+            (frappe_run_patch, "frappe_run_patch", "Execute a patch"),
+            (frappe_list_pending_patches, "frappe_list_pending_patches", "List pending patches"),
+            (frappe_mark_patch_applied, "frappe_mark_patch_applied", "Mark patch as applied"),
+            (frappe_get_site_status, "frappe_get_site_status", "Get site status"),
+            (frappe_rebuild_fts_indexes, "frappe_rebuild_fts_indexes", "Rebuild FTS indexes"),
+            (frappe_clear_cache, "frappe_clear_cache", "Clear cache"),
+            (frappe_restart_background_workers, "frappe_restart_background_workers", "Restart workers"),
+        ]
+        
+        # Fixtures & customization tools
+        fixture_tools = [
+            (frappe_list_fixtures, "frappe_list_fixtures", "List fixtures"),
+            (frappe_export_fixtures, "frappe_export_fixtures", "Export fixtures"),
+            (frappe_import_fixtures, "frappe_import_fixtures", "Import fixtures"),
+            (frappe_add_fixture, "frappe_add_fixture", "Add a fixture"),
+            (frappe_remove_fixture, "frappe_remove_fixture", "Remove fixture"),
+            (frappe_sync_custom_field, "frappe_sync_custom_field", "Sync custom fields"),
+            (frappe_list_custom_fields, "frappe_list_custom_fields", "List custom fields"),
+            (frappe_add_custom_field, "frappe_add_custom_field", "Add custom field"),
+            (frappe_remove_custom_field, "frappe_remove_custom_field", "Remove custom field"),
+            (frappe_list_custom_scripts, "frappe_list_custom_scripts", "List client scripts"),
+            (frappe_add_custom_script, "frappe_add_custom_script", "Add client script"),
+            (frappe_remove_custom_script, "frappe_remove_custom_script", "Remove client script"),
+            (frappe_list_print_formats, "frappe_list_print_formats", "List print formats"),
+            (frappe_create_print_format, "frappe_create_print_format", "Create print format"),
+            (frappe_list_workflows, "frappe_list_workflows", "List workflows"),
+            (frappe_add_workflow_state, "frappe_add_workflow_state", "Add workflow state"),
+        ]
+        
+        # Rename & Tree tools
+        rename_tools = [
+            (frappe_list_rename_rules, "frappe_list_rename_rules", "List rename rules"),
+            (frappe_add_rename_rule, "frappe_add_rename_rule", "Add rename rule"),
+            (frappe_bulk_rename, "frappe_bulk_rename", "Bulk rename documents"),
+            (frappe_get_autoname_config, "frappe_get_autoname_config", "Get autoname config"),
+            (frappe_set_autoname, "frappe_set_autoname", "Set autoname config"),
+            (frappe_set_naming_series, "frappe_set_naming_series", "Set naming series"),
+            (frappe_get_naming_series, "frappe_get_naming_series", "Get naming series"),
+            (frappe_create_tree_node, "frappe_create_tree_node", "Create tree node"),
+            (frappe_update_tree_node, "frappe_update_tree_node", "Update tree node"),
+            (frappe_get_tree_structure, "frappe_get_tree_structure", "Get tree structure"),
+        ]
+        
+        # React UI generation tools
+        react_tools = [
+            (frappe_get_doctype_for_react, "frappe_get_doctype_for_react", "Get DocType schema for React"),
+            (frappe_generate_react_form, "frappe_generate_react_form", "Generate React form code"),
+            (frappe_generate_react_list_view, "frappe_generate_react_list_view", "Generate React list view"),
+            (frappe_generate_shadcn_crud, "frappe_generate_shadcn_crud", "Generate complete CRUD UI"),
+        ]
+        
+        # List/View customization tools
+        view_tools = [
+            (frappe_get_list_view_config, "frappe_get_list_view_config", "Get list view config"),
+            (frappe_set_list_view_config, "frappe_set_list_view_config", "Set list view config"),
+            (frappe_add_list_view_column, "frappe_add_list_view_column", "Add list column"),
+            (frappe_remove_list_view_column, "frappe_remove_list_view_column", "Remove list column"),
+            (frappe_set_list_view_filters, "frappe_set_list_view_filters", "Set list filters"),
+            (frappe_add_standard_filter, "frappe_add_standard_filter", "Add standard filter"),
+            (frappe_list_view_badges, "frappe_list_view_badges", "List view badges"),
+            (frappe_add_list_view_badge, "frappe_add_list_view_badge", "Add view badge"),
+            (frappe_remove_list_view_badge, "frappe_remove_list_view_badge", "Remove badge"),
+            (frappe_get_dashboard_config, "frappe_get_dashboard_config", "Get dashboard config"),
+            (frappe_add_dashboard_card, "frappe_add_dashboard_card", "Add dashboard card"),
+            (frappe_set_default_list_view, "frappe_set_default_list_view", "Set default list view"),
+            (frappe_set_quick_search, "frappe_set_quick_search", "Set quick search"),
+            (frappe_get_view_permissions, "frappe_get_view_permissions", "Get view permissions"),
+        ]
+        
+        # Metadata discovery tools
+        metadata_tools = [
+            (frappe_discover_all_doctypes, "frappe_discover_all_doctypes", "Discover all DocTypes"),
+            (frappe_discover_all_reports, "frappe_discover_all_reports", "Discover all reports"),
+            (frappe_discover_workflows, "frappe_discover_workflows", "Discover workflows"),
+            (frappe_discover_roles, "frappe_discover_roles", "Discover roles"),
+            (frappe_discover_print_formats, "frappe_discover_print_formats", "Discover print formats"),
+            (frappe_discover_web_pages, "frappe_discover_web_pages", "Discover web pages"),
+            (frappe_discover_modules, "frappe_discover_modules", "Discover modules"),
+            (frappe_get_doctype_relationships, "frappe_get_doctype_relationships", "Get DocType relationships"),
+            (frappe_get_field_dependencies, "frappe_get_field_dependencies", "Get field dependencies"),
+            (frappe_suggest_list_columns, "frappe_suggest_list_columns", "Suggest list columns"),
+            (frappe_discover_mcp_tools, "frappe_discover_mcp_tools", "Discover all MCP tools"),
+            (frappe_get_field_suggestions, "frappe_get_field_suggestions", "Get field suggestions"),
+            (frappe_export_schema, "frappe_export_schema", "Export DocType schema"),
+        ]
+        
+        # Register all tools
+        all_tools = (doc_tools + report_tools + search_tools + extra_tools + 
+                    system_tools + fixture_tools + rename_tools + 
+                    react_tools + view_tools + metadata_tools)
+        
+        for fn, name, desc in all_tools:
+            try:
+                tool = tools.get_tool(fn, tools.ToolOptions(name=name, description=desc))
+                self._tool_registry[tool["name"]] = tool
+            except Exception:
+                pass  # Skip tools that fail to register (e.g., missing frappe)
 
     def register(
         self,
